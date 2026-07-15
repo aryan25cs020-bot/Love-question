@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Comic Sans MS', cursive;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ec4,#ffcce0,#ffd6e8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:600px;
+    max-width:90%;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,0,100,.3);
+    position:relative;
+}
+
+h1{
+    color:#ff2d75;
+    font-size:42px;
+}
+
+p{
+    margin-top:15px;
+    color:#555;
+    font-size:20px;
+}
+
+.buttons{
+    margin-top:40px;
+}
+
+button{
+    border:none;
+    padding:15px 40px;
+    font-size:22px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#eee;
+    color:#333;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    font-size:25px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Do You Love Me? ❤️</h1>
+
+<p>Think carefully... 😘</p>
+
+<div class="buttons">
+<button id="yes">YES 💖</button>
+<button id="no">NO 💔</button>
+</div>
+
+</div>
+
+<script>
+
+// Floating Hearts
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML=["❤️","💖","💕","💗","🌸","🌹"][Math.floor(Math.random()*6)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,300);
+
+// YES button
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ff9ec4,#ffd6e8);
+overflow:hidden;
+">
+
+<h1 style="
+font-size:65px;
+color:#ff0066;
+margin-bottom:20px;
+animation:pulse 1s infinite;
+">
+❤️ You Are Mine Now ❤️
+</h1>
+
+<h2 style="color:#444;">
+I Love You Forever 💖🌹
+</h2>
+
+<div style="font-size:70px;margin-top:30px;">
+💖 💕 ❤️ 🌹 🌸 💖
+</div>
+
+<style>
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</div>
+
+`;
+
+setInterval(createHeart,300);
+
+}
+
+// NO button movement
+const noBtn=document.getElementById("no");
+
+function moveButton(){
+
+const container=document.querySelector(".container");
+
+const maxX=container.clientWidth-120;
+
+const maxY=container.clientHeight-80;
+
+const x=Math.random()*maxX;
+
+const y=Math.random()*maxY;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+// Mobile support
+document.addEventListener("touchstart",function(e){
+if(e.target.id==="no"){
+moveButton();
+}
+});
+
+</script>
+
+</body>
+</html>
